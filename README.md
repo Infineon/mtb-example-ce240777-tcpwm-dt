@@ -4,7 +4,7 @@ This code example shows TCPWM dead-time mode function. The PWM line and PWM COMP
 
 [View this README on GitHub.](https://github.com/Infineon/mtb-example-ce240777-tcpwm-dt)
 
-[Provide feedback on this code example.](https://yourvoice.infineon.com/jfe/form/SV_1NTns53sK2yiljn?Q_EED=eyJVbmlxdWUgRG9jIElkIjoiQ0UyNDA3NzciLCJTcGVjIE51bWJlciI6IjAwMi00MDc3NyIsIkRvYyBUaXRsZSI6IlBETDogVENQV00gZGVhZC10aW1lIG1vZGUiLCJyaWQiOiJrb2ppLm1penVtb3RvQGluZmluZW9uLmNvbSIsIkRvYyB2ZXJzaW9uIjoiMS4xLjAiLCJEb2MgTGFuZ3VhZ2UiOiJFbmdsaXNoIiwiRG9jIERpdmlzaW9uIjoiTUNEIiwiRG9jIEJVIjoiQVVUTyIsIkRvYyBGYW1pbHkiOiJBVVRPIE1DVSJ9)
+[Provide feedback on this code example.](https://yourvoice.infineon.com/jfe/form/SV_1NTns53sK2yiljn?Q_EED=eyJVbmlxdWUgRG9jIElkIjoiQ0UyNDA3NzciLCJTcGVjIE51bWJlciI6IjAwMi00MDc3NyIsIkRvYyBUaXRsZSI6IlBETDogVENQV00gZGVhZC10aW1lIG1vZGUiLCJyaWQiOiJrb2ppLm1penVtb3RvQGluZmluZW9uLmNvbSIsIkRvYyB2ZXJzaW9uIjoiMS4yLjAiLCJEb2MgTGFuZ3VhZ2UiOiJFbmdsaXNoIiwiRG9jIERpdmlzaW9uIjoiTUNEIiwiRG9jIEJVIjoiQVVUTyIsIkRvYyBGYW1pbHkiOiJBVVRPIE1DVSJ9)
 
 
 ## Requirements
@@ -12,7 +12,7 @@ This code example shows TCPWM dead-time mode function. The PWM line and PWM COMP
 - [ModusToolbox&trade;](https://www.infineon.com/modustoolbox) v3.7 or later (tested with v3.7)
 - Board support package (BSP) minimum required version 3.0.0
 - Programming language: C
-- Associated parts: [TRAVEO&trade; T2G family Cluster series](https://www.infineon.com/cms/en/product/microcontroller/32-bit-traveo-t2g-arm-cortex-microcontroller/32-bit-traveo-t2g-arm-cortex-for-cluster/), [TRAVEO&trade; T2G family body high CYT4BF series](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-body/t2g-cyt4bf) and [XMC5000 MCUs](https://www.infineon.com/products/microcontroller/32bit-industrial-arm-cortex-m/xmc5000)
+- Associated parts: [TRAVEO&trade; T2G family Cluster series](https://www.infineon.com/cms/en/product/microcontroller/32-bit-traveo-t2g-arm-cortex-microcontroller/32-bit-traveo-t2g-arm-cortex-for-cluster/), [TRAVEO&trade; T2G family body high CYT4BF series](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-body/t2g-cyt4bf), [XMC5000 MCUs](https://www.infineon.com/products/microcontroller/32bit-industrial-arm-cortex-m/xmc5000) and [TRAVEO&trade; T2G family body high CYT6BJ series](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-body/t2g-cyt6bj)
 
 
 ## Supported toolchains (make variable 'TOOLCHAIN')
@@ -29,13 +29,25 @@ This code example shows TCPWM dead-time mode function. The PWM line and PWM COMP
 - [TRAVEO&trade; T2G Body high Lite Kit](https://www.infineon.com/evaluation-board/KIT-T2G-B-H-LITE) (`KIT_T2G-B-H_LITE`)
 - [TRAVEO&trade; T2G Body high Evaluation Kit](https://www.infineon.com/evaluation-board/KIT-T2G-B-H-EVK) (`KIT_T2G-B-H_EVK`)
 - [XMC5200 Evaluation Kit](https://www.infineon.com/evaluation-board/KIT-XMC52-EVK) (`KIT_XMC52_EVK`) 
-
+- [TRAVEO&trade; T2G Body high 16M Evaluation Kit](https://www.infineon.com/design-resources/finder-selection-tools/evaluation-board) (`KIT_T2G_B-H-16M_LITE`)
 
 ## Hardware setup
 
 This example uses the board's default configuration. See the kit user guide to ensure that the board is configured correctly.
 
-The waveform measurement is done by oscilloscope so that P8[0] (CYBSP_S2G1_GPIO1) and P8[1] (CYBSP_S2G1_GPIO2) need to be connected to the oscilloscope channels.
+The waveform measurement is done by oscilloscope so that 'CYBSP_S2G1_GPIO1" and "CYBSP_S2G1_GPIO2" need to be connected to the oscilloscope channels.
+
+**Table 1.  Measurement Terminals**
+   
+   Board                | CYBSP_S2G1_GPIO1 | CYBSP_S2G1_GPIO2
+   :-------             | :------------    | :------------      
+   KIT_T2G_C-2D-6M_LITE | S801-8 pin       | S801-9 pin    
+   KIT_T2G_C-2D-4M_LITE | S801-9 pin       | S801-8 pin    
+   KIT_T2G-B-H_LITE     | J19-8 pin        | J19-9 pin    
+   KIT_T2G-B-H_EVK      | J29-13 pin       | J29-15 pin
+   KIT_XMC52_EVK        | J13-32 pin       | J13-33 pin         
+   KIT_T2G_B-H-16M_LITE | J14-8 pin        | J14-9 pin    
+
 
 ## Software setup
 
@@ -205,7 +217,7 @@ For more details, see the [ModusToolbox&trade; tools package user guide](https:/
    
    The line and line_compl are as follows. 
 
-   **Table 1.  Line and Line_compl**
+   **Table 2.  Line and Line_compl**
    
    Board                |  Line           | Line_compl 
    :-------             | :------------   | :------------      
@@ -214,6 +226,7 @@ For more details, see the [ModusToolbox&trade; tools package user guide](https:/
    KIT_T2G-B-H_LITE     | P2.0            | P2.1    
    KIT_T2G-B-H_EVK      | P2.0            | P2.1
    KIT_XMC52_EVK        | P6.1            | P6.2         
+   KIT_T2G_B-H-16M_LITE | P2.0            | P2.1    
 
 
 ## Debugging
@@ -241,16 +254,16 @@ Follow the instructions in your preferred IDE.
 
 This design adds dead time to the PWM signal. The PWM line and PWM COMPL pins output 1 kHz frequency wave with 250 µs PWM left-align in the PWM dead-time mode.
 
-**Table 1** shows each resource.
+**Table 3** shows each resource.
 
-**Table 1. Application resources**
+**Table 3. Application resources**
 
 | Resource      |  Alias/object          |    Purpose     |
 | :-------      | :------------          | :------------  |
 | PWM           | TCPWM_PWM       	   | Output two complimental lines with dead-time |
 | GPIO          | CYBSP_S2G1_GPIO1         | Output pin for PWM LINE |
 | GPIO          | CYBSP_S2G1_GPIO2         | Output pin for PWM LINE_COMPL |     
-<br />
+<br>
 
 **Figure 1** shows PWM configurations.
  The counter works with 1 MHz and 1000 period value. The dead time clocks is 250 clock. 
@@ -266,7 +279,7 @@ Resources  | Links
 -----------|----------------------------------
 Application notes  | [AN235305](https://www.infineon.com/assets/row/public/documents/10/42/infineon-an235305-getting-started-with-traveo-t2g-family-mcus-in-modustoolbox-applicationnotes-en.pdf) – Getting started with TRAVEO&trade; T2G family MCUs in ModusToolbox&trade; <br> [AN220224](https://www.infineon.com/assets/row/public/documents/10/42/infineon-an220224---how-to-use-timer-counter-and-pwm-tcpwm-in-traveo-t2g-family-applicationnotes-en.pdf) – How to use Timer, Counter, and PWM (TCPWM) in TRAVEO&trade; T2G family <br> [AN241720](https://www.infineon.com/document-promo/infineon-an241720-getting-started-with-xmc5000-mcu-on-modustoolbox-software_1071f992-eb73-4dce-94ad-e84c41407bfc) – Getting started with XMC5000 MCU on ModusToolbox&trade; software
 Code examples  | [Using ModusToolbox&trade;](https://github.com/Infineon/Code-Examples-for-ModusToolbox-Software) on GitHub
-Device documentation | [TRAVEO&trade; T2G body high family MCUs datasheets](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-body/t2g-cyt4bf/#documents) <br> [TRAVEO&trade; T2G body high family MCUs architecture/registers reference manuals](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-body/t2g-cyt4bf/#documents) <br> [TRAVEO&trade; T2G cluster family MCUs datasheets for CYT4DN](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-cluster/#documents) <br> [TRAVEO&trade; T2G cluster family MCUs architecture/registers reference manuals for CYT4DN](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-cluster/#documents) <br> [TRAVEO&trade; T2G cluster family MCUs datasheets for CYT3DL](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-cluster/#documents) <br> [TRAVEO&trade; T2G cluster family MCUs architecture/registers reference manuals for CYT3DL](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-cluster/#documents) <br> [XMC5000 MCUs documents](https://www.infineon.com/products/microcontroller/32bit-industrial-arm-cortex-m/xmc5000#Documents) 
+Device documentation | [TRAVEO&trade; T2G body high family MCUs datasheets](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-body/t2g-cyt4bf/#documents) <br> [TRAVEO&trade; T2G body high 16M family MCUs datasheets](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-body/t2g-cyt6bj/#documents) <br> [TRAVEO&trade; T2G body high family MCUs architecture/registers reference manuals](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-body#documents) <br> [TRAVEO&trade; T2G cluster family MCUs datasheets for CYT4DN](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-cluster/#documents) <br> [TRAVEO&trade; T2G cluster family MCUs architecture/registers reference manuals for CYT4DN](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-cluster/#documents) <br> [TRAVEO&trade; T2G cluster family MCUs datasheets for CYT3DL](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-cluster/#documents) <br> [TRAVEO&trade; T2G cluster family MCUs architecture/registers reference manuals for CYT3DL](https://www.infineon.com/products/microcontroller/32-bit-traveo-t2g-arm-cortex/for-cluster/#documents) <br> [XMC5000 MCUs documents](https://www.infineon.com/products/microcontroller/32bit-industrial-arm-cortex-m/xmc5000#Documents) 
 Development kits | Select your kits from the [Evaluation board finder](https://www.infineon.com/cms/en/design-support/finder-selection-tools/product-finder/evaluation-board)
 Libraries on GitHub  | [mtb-pdl-cat1](https://github.com/Infineon/mtb-pdl-cat1) – Peripheral Driver Library (PDL) 　<br> [retarget-io](https://github.com/Infineon/retarget-io) – Utility library to retarget STDIO messages to a UART port <br> [mtb-hal-xmc5x](https://github.com/Infineon/mtb-hal-xmc5x) – Hardware Abstraction Layer (HAL) library 　
  <br> Tools  | [ModusToolbox&trade;](https://www.infineon.com/modustoolbox) – ModusToolbox&trade; software is a collection of easy-to-use libraries and tools enabling rapid development with Infineon MCUs for applications ranging from wireless and cloud-connected systems, edge AI/ML, embedded sense and control, to wired USB connectivity using PSoC&trade; Industrial/IoT MCUs, AIROC&trade; Wi-Fi and Bluetooth&reg; connectivity devices, XMC&trade; Industrial MCUs, and EZ-USB&trade;/EZ-PD&trade; wired connectivity controllers. ModusToolbox&trade; incorporates a comprehensive set of BSPs, HAL, libraries, configuration tools, and provides support for industry-standard IDEs to fast-track your embedded application development.
@@ -294,6 +307,7 @@ Document title: *CE240777* – *PDL: TCPWM dead-time Mode*
 | ------- | --------------------- |
 | 1.0.0   | New code example      |
 | 1.1.0   | Add support for KIT_T2G_C-2D-4M_LITE, KIT_T2G-B-H_EVK, KIT_T2G-B-H_LITE and KIT_XMC52_EVK, and updated to support ModusToolbox&trade; v3.7  |
+| 1.2.0   | Add support for KIT_T2G_B-H-16M_LITE  |
 <br>
 
 
